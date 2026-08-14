@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Letter For You 💌</title>
+  <style>
+    body {
+      background: #120030;
+      color: #f3e8ff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+    .letter-box {
+      background: #1f014e;
+      border: 1px solid #c77dff;
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 500px;
+      box-shadow: 0 0 20px rgba(157, 78, 221, 0.4);
+      text-align: center;
+    }
+    .letter-content {
+      display: none;
+      text-align: left;
+      margin-top: 20px;
+      line-height: 1.6;
+      color: #e0aaff;
+    }
+    .btn {
+      background: #9d4edd;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="letter-box">
+    <h1>A Birthday Letter 💌</h1>
+    <button class="btn" id="openBtn" onclick="openLetter()">Click to Open Letter</button>
+    
+    <div class="letter-content" id="letter">
+      <p>Dear Glai,</p>
+      <br>
+      <p>Happyyy Birthdaaayyy, Babyy! Thank you for being the person who makes my life brighter and worth living. You are my everything, and I am so grateful for every moment we share together.</p>
+      <p>I hope today brings you as much happiness as you give me every single day. Always here for you! 💜</p>
+      <br>
+      <a href="index.html" class="btn">Back to Main Page</a>
+    </div>
+  </div>
+
+  <script>
+    function openLetter() {
+      document.getElementById('letter').style.display = 'block';
+      document.getElementById('openBtn').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Photos 📷</title>
+  <style>
+    body {
+      background-color: #120030;
+      color: #f3e8ff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header-box { text-align: center; margin-bottom: 25px; }
+
+    h1 { color: #e0aaff; font-size: 2rem; margin-bottom: 8px; }
+    p { color: #c77dff; font-size: 0.95rem; }
+
+    .back-btn {
+      align-self: flex-start;
+      background: #1f014e;
+      color: #e0aaff;
+      border: 1px solid #c77dff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover { background: #9d4edd; color: white; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    /* Polaroid Photo Card */
+    .polaroid-card {
+      background: #ffffff;
+      padding: 10px 10px 25px 10px;
+      border-radius: 6px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid-card:nth-child(odd) { transform: rotate(-3deg); }
+    .polaroid-card:nth-child(even) { transform: rotate(3deg); }
+
+    .polaroid-card:hover { transform: rotate(0deg) scale(1.05); }
+
+    .img-placeholder {
+      width: 100%;
+      height: 180px;
+      background: #2a1745;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .img-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .caption {
+      margin-top: 10px;
+      color: #120030;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="back-btn">← Back to Main</a>
+
+  <div class="header-box">
+    <h1>Our Favorite Moments 📷</h1>
+    <p>A little polaroid album of us.</p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="polaroid-card">
+      <div class="img-placeholder">
+        <img src="photo1.jpg" alt="Photo 1" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'color:#c77dff;\'>📷 Add Photo 1</span>';">
+      </div>
+      <div class="caption">Memory #1</div>
+    </div>
+
+    <div class="polaroid-card">
+      <div class="img-placeholder">
+        <img src="photo2.jpg" alt="Photo 2" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'color:#c77dff;\'>📷 Add Photo 2</span>';">
+      </div>
+      <div class="caption">Memory #2</div>
+    </div>
+
+    <div class="polaroid-card">
+      <div class="img-placeholder">
+        <img src="photo3.jpg" alt="Photo 3" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'color:#c77dff;\'>📷 Add Photo 3</span>';">
+      </div>
+      <div class="caption">Memory #3</div>
+    </div>
+
+    <div class="polaroid-card">
+      <div class="img-placeholder">
+        <img src="photo4.jpg" alt="Photo 4" onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'color:#c77dff;\'>📷 Add Photo 4</span>';">
+      </div>
+      <div class="caption">Memory #4</div>
+    </div>
+  </div>
+
+</body>
+</html>

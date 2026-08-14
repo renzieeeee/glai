@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exploding Flower Garden 💐</title>
+  <style>
+    body {
+      background-color: #120030;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      margin: 0;
+      position: relative;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #1f014e;
+      color: #e0aaff;
+      border: 1px solid #c77dff;
+      padding: 10px 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      z-index: 100;
+      box-shadow: 0 0 15px rgba(157, 78, 221, 0.5);
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 35px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+
+    .flower:hover { transform: scale(1.5) rotate(15deg); }
+
+    /* Entrance burst explosion animation */
+    @keyframes explode {
+      0% {
+        top: 50vh;
+        left: 50vw;
+        opacity: 0;
+        transform: scale(0.1) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(360deg);
+      }
+    }
+
+    /* Floating ambient movement after explosion */
+    @keyframes floatAround {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-25px) rotate(15deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="back-btn">← Back to Main</a>
+
+  <script>
+    const flowers = ['🌸', '🌺', '🌹', '🌷', '🌻', '💐', '💜', '✨', '🪷'];
+    const totalFlowers = 80; // Denser coverage to fill the screen
+
+    for (let i = 0; i < totalFlowers; i++) {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+
+      const targetLeft = Math.random() * 95;
+      const targetTop = Math.random() * 95;
+      const duration = (Math.random() * 1.2 + 0.8).toFixed(2);
+      const floatDuration = (Math.random() * 3 + 3).toFixed(2);
+
+      // Trigger burst from center to random screen position
+      flower.style.animation = `explode ${duration}s ease-out forwards, floatAround ${floatDuration}s ease-in-out infinite ${duration}s`;
+      flower.style.left = targetLeft + 'vw';
+      flower.style.top = targetTop + 'vh';
+      flower.style.fontSize = (Math.random() * 25 + 30) + 'px';
+
+      document.body.appendChild(flower);
+    }
+  </script>
+</body>
+</html>
